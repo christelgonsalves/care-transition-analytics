@@ -6,7 +6,11 @@ import plotly.graph_objects as go
 st.set_page_config(page_title="Care Transition Efficiency Dashboard", layout="wide")
 
 # ---------- Load Data ----------
-df = pd.read_csv('../outputs/processed_uac_data.csv')
+import os
+
+# Build a path that works regardless of where the script is run from
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+df = pd.read_csv(os.path.join(BASE_DIR, '..', 'outputs', 'processed_uac_data.csv'))
 df['date'] = pd.to_datetime(df['date'])
 
 # ---------- Header ----------
